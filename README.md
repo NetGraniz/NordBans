@@ -8,7 +8,7 @@ Temporarily ban players on Paper and Folia and optionally keep banned players ou
 2. Stop your Paper or Folia server. Put the JAR in its `plugins` folder. Remove any older NordBans JAR.
 3. Start it to create the settings files.
 
-Built with Java 25 and the Paper 26.2 API.
+Supports Minecraft 26.3. Built with Java 25.
 
 ## Commands and permissions
 
