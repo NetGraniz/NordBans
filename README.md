@@ -1,33 +1,32 @@
 # NordBans
 
-Independent temporary account bans for Paper/Folia. NordBans 2.0.1 uses indexed SQLite storage as its only persistence layer.
+Temporarily ban players on Paper and Folia and optionally keep banned players out of the NordQueue game server.
 
-## Storage
+## Install
 
-- Runtime database: `plugins/NordBans/bans.db`
-- Expired records are removed periodically.
-- The database schema is owned by NordBans and is validated before use.
+1. Download [NordBans-2.0.1.jar](https://github.com/NetGraniz/NordBans/releases/download/v2.0.1/NordBans-2.0.1.jar).
+2. Stop your Paper or Folia server. Put the JAR in its `plugins` folder. Remove any older NordBans JAR.
+3. Start it to create the settings files.
 
-## Commands
+Built with Java 25 and the Paper 26.2 API.
 
-- `/tempban <player> <duration> <reason>`
-- `/untempban <player>`
-- `/nordbans reload`
+## Commands and permissions
 
-Supported durations are minutes (`m`), hours (`h`), and days (`d`).
+**Grant ban and unban permissions explicitly, even to operators.** The admin permission only allows reloading settings.
 
-## Configuration
+| Example | What it does | Permission | Default |
+| --- | --- | --- | --- |
+| `/tempban Alex 2h Spamming` | Ban Alex for two hours. | `nordbans.tempban` | Nobody |
+| `/unban Alex` | End the ban early. | `nordbans.unban` | Nobody |
+| `/nordbans reload` | Apply message and duration changes. | `nordbans.admin` | Operators |
 
-`config.yml` contains user-facing messages. `/nordbans reload` validates and reloads messages and the maximum ban duration without a server restart. The bounded storage worker settings are validated during reload, but changing them requires a normal server restart; the command reports this explicitly and keeps the active worker intact.
+Use one duration such as `30m`, `5h` or `1d`. A reason is required. Bans expire automatically.
 
-## Platform
+## Settings
 
-- Java 25
-- Paper/Folia 26.2
-- SQLite JDBC is declared as a Paper runtime library
-- Folia scheduling uses global, entity, or asynchronous ownership as appropriate; database I/O never runs on an entity region
-
-See [BUILDING.md](BUILDING.md) for the verified build command.
+- In `plugins/NordBans/config.yml`, change `maximum-duration-days` to set the longest allowed ban. The default is 365 days. Restart after changing `storage` settings.
+- Keep `plugins/NordBans/bans.db` when moving the server. It holds active bans.
+- If you use NordQueue, set `nordbans-database-path` in the proxy's `plugins/nordqueue/config.properties` to the same file. The proxy needs read access. Run `/nordqueue reload` and check `/nordqueue health`.
 
 ## License
 
