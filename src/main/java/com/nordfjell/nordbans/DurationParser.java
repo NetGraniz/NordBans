@@ -7,10 +7,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 final class DurationParser {
-    private static final Pattern FORMAT = Pattern.compile("^([1-9][0-9]*)([mhd])$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern FORMAT =
+            Pattern.compile("^([1-9][0-9]*)([mhd])$", Pattern.CASE_INSENSITIVE);
 
-    private DurationParser() {
-    }
+    private DurationParser() {}
 
     static Optional<Duration> parse(String input) {
         Matcher matcher = FORMAT.matcher(input == null ? "" : input.trim());
