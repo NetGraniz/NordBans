@@ -4,7 +4,7 @@ Temporarily ban players on Paper and Folia and optionally keep banned players ou
 
 ## Install
 
-1. Download [NordBans-2.0.1.jar](https://github.com/NetGraniz/NordBans/releases/download/v2.0.1/NordBans-2.0.1.jar).
+1. Download [NordBans-2.0.2.jar](https://github.com/NetGraniz/NordBans/releases/download/v2.0.2/NordBans-2.0.2.jar).
 2. Stop your Paper or Folia server. Put the JAR in its `plugins` folder. Remove any older NordBans JAR.
 3. Start it to create the settings files.
 
